@@ -10,24 +10,28 @@ async function loadInitialCrypto() {
     ]);
     if (btcRes.ok && simbol11) {
       const btc = await btcRes.json();
-      simbol11.textContent = ' $' + parseFloat(btc.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const price = parseFloat(btc.price);
+      btctrend = price;
+      simbol11.textContent = '$' + price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
     if (ethRes.ok && simbol12) {
       const eth = await ethRes.json();
-      simbol12.textContent = ' $' + parseFloat(eth.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const price = parseFloat(eth.price);
+      ethtrend = price;
+      simbol12.textContent = '$' + price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
   } catch (err) {
     console.error('Binance REST error:', err);
   }
 }
+
+let btctrend = 100000;
+let ethtrend = 4000;
 loadInitialCrypto();
 
 const socket = new WebSocket(
   'wss://data-stream.binance.vision/stream?streams=btcusdt@trade/ethusdt@trade'
 );
-
-let btctrend = 100000;
-let ethtrend = 4000;
 
 socket.addEventListener('message', (event) => {
   const payload = JSON.parse(event.data);
@@ -35,14 +39,27 @@ socket.addEventListener('message', (event) => {
   if (!trade?.s || !trade?.p) return;
 
   const pp = parseFloat(trade.p);
+
   if (trade.s === 'BTCUSDT' && simbol11) {
-    simbol11.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    simbol11.style.color = pp > btctrend ? '#15803d' : pp < btctrend ? '#dc2626' : '#0f172a';
-    btctrend = pp;
+    const formatted = '$' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (pp !== btctrend) {
+      const isUp = pp > btctrend;
+      const arrow = isUp
+        ? '<span style="color:#15803d;">▲</span>'
+        : '<span style="color:#dc2626;">▼</span>';
+      simbol11.innerHTML = `${formatted} ${arrow}`;
+      btctrend = pp;
+    }
   } else if (trade.s === 'ETHUSDT' && simbol12) {
-    simbol12.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    simbol12.style.color = pp > ethtrend ? '#15803d' : pp < ethtrend ? '#dc2626' : '#0f172a';
-    ethtrend = pp;
+    const formatted = '$' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (pp !== ethtrend) {
+      const isUp = pp > ethtrend;
+      const arrow = isUp
+        ? '<span style="color:#15803d;">▲</span>'
+        : '<span style="color:#dc2626;">▼</span>';
+      simbol12.innerHTML = `${formatted} ${arrow}`;
+      ethtrend = pp;
+    }
   }
 });
 
@@ -110,12 +127,14 @@ async function checkPrices() {
       if (!labels?.length) return;
 
       const isUp = data.dp >= 0;
-      const text = `${symbol}: $${Number(data.c).toFixed(2)} ${isUp ? '▲' : '▼'}`;
-      const color = isUp ? '#15803d' : '#dc2626';
+      const arrow = isUp
+        ? '<span style="color:#15803d;">▲</span>'
+        : '<span style="color:#dc2626;">▼</span>';
+      const html = `${symbol}: $${Number(data.c).toFixed(2)} ${arrow}`;
 
       labels.forEach((label) => {
-        label.textContent = text;
-        label.style.color = color;
+        label.innerHTML = html;
+        label.style.color = '';
       });
     });
   } catch (error) {
@@ -125,6 +144,7 @@ async function checkPrices() {
 
 checkPrices();
 setInterval(checkPrices, 100000);
+
 
 // 5. Curs Valutar Live (Frankfurter API — fără cheie API)
 async function loadExchangeRates() {
