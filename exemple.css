@@ -52,22 +52,8 @@ body {
       overflow-x: hidden;
     }
 
-bodyy{
-    font-size: 20px;
-    padding: 0px;
-    margin: 0px;
-    background-color: rgb(3, 3, 7);
-}
 .acasa{
     background-color: none;
-}
-.exemple{
-    background-color: rgb(103, 113, 113);
-}
-.h2{
-    background:var(--accent-gradient) ;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 section {
       padding: 70px 0;

@@ -13,15 +13,6 @@
     background-color: #1f2636;
 }
 
-.h2{
-    background:var(--accent-gradient) ;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.personal{
-    background-color: rgb(92, 101, 101);
-}
-
 * {
       box-sizing: border-box;
       margin: 0;

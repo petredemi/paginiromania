@@ -24,9 +24,6 @@
 .toppage{
     background-color: #1e2431;
 }
-.contact{
-    background-color: rgb(112, 120, 120);
-}
 .contactpage{
     display: flex;
     justify-content: center;

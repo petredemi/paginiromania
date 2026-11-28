@@ -1,177 +1,182 @@
+const simbol11 = document.querySelector('div.simbol11');
+const simbol12 = document.querySelector('div.simbol12');
 
-let simbol11 = document.querySelector('div.simbol11')
-let simbol12 = document.querySelector('div.simbol12')
+// 1. Keyless Binance Crypto Stream (BTC & ETH)
+const socket = new WebSocket(
+  'wss://data-stream.binance.vision/stream?streams=btcusdt@trade/ethusdt@trade'
+);
 
-const socket = new WebSocket('wss://ws.finnhub.io?token=d2c3hr9r01qvh3vdtos0d2c3hr9r01qvh3vdtosg');
-
-// Connection opened -> Subscribe
-socket.addEventListener('open', function (event) {
-   // socket.send(JSON.stringify({'type':'subscribe', 'symbol': 'AAPL'}))
-    socket.send(JSON.stringify({'type':'subscribe', 'symbol': 'BINANCE:BTCUSDT'}))
-    socket.send(JSON.stringify({'type':'subscribe', 'symbol': 'BINANCE:ETHUSDT'}))
-})
-
-// Listen for messages
 let btctrend = 100000;
 let ethtrend = 4000;
-socket.addEventListener('message', function (event) {
-   // console.log('Message from server ', event.data);
-  let ee = JSON.parse(event.data)
-  let coin = ee.data[0].s
-  let pp = ee.data[0].p.toFixed(2)
-  let price = pp.toString()
-  if (coin == 'BINANCE:BTCUSDT'){
-        simbol11.textContent = ' $'+ Number(pp).toLocaleString() ///price.substr(0, 3) + ',' + price.substr(3)
-        if (pp - btctrend > 0){ simbol11.style.backgroundColor = 'rgb(8, 200, 8)'}
-        else if( pp - btctrend < 0) { simbol11.style.backgroundColor = 'rgba(251, 56, 56, 0.76)'}
-        else{ simbol11.style.backgroundColor = 'white'}
-        btctrend = pp
-    } else if (coin == 'BINANCE:ETHUSDT'){
-        simbol12.textContent = ' $'+ price//.substr(0, 3) + ',' + price.substr(3)
-        if (pp - ethtrend > 0){ simbol12.style.backgroundColor = 'rgb(8, 200, 8)'}
-        else if( pp - ethtrend < 0) { simbol12.style.backgroundColor = 'rgba(251, 56, 56, 0.76)'}
-        else { simbol12.style.backgroundColor = 'white'}
-            ethtrend = pp;
-    }
-})
 
-// Unsubscribe
- var unsubscribe = function(symbol) {
-    socket.send(JSON.stringify({'type':'unsubscribe','symbol': symbol}))
-}
-let myimage = document.querySelector('#myimage')
-const a = './pictures/barberdesk.jpg';
-const b = './pictures/laptopondesk.jpg';
-const c = './pictures/laptoppink.jpg';
-const d = './pictures/laptopgraph.jpg';
+socket.addEventListener('message', (event) => {
+  const payload = JSON.parse(event.data);
+  const trade = payload.data;
+  if (!trade?.s || !trade?.p) return;
 
-const a0 = './pictures/blog.jpeg'
-const a1 = './pictures/cafe.jpeg'
-const a2 = './pictures/food.jpeg'
-const a3 = './pictures/hotel.jpeg'
-const a4 = './pictures/food.jpeg'
-const a5 = './pictures/interiordesign.jpeg'
-const a6 = './pictures/nature.jpeg'
-const a7 = './pictures/catering.jpeg'
-const a8 = './pictures/carrepair.jpg'
-const a9 = './pictures/painterroll.jpg'
-const a10 = './pictures/hairstylewoman.jpg'
-const a11 = './pictures/pluberworking.jpg';
-const a12 = './pictures/electricaldb.jpg'
+  const pp = parseFloat(trade.p);
+  if (trade.s === 'BTCUSDT' && simbol11) {
+    simbol11.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    simbol11.style.backgroundColor =
+      pp > btctrend ? 'rgb(8, 200, 8)' : pp < btctrend ? 'rgba(251, 56, 56, 0.76)' : 'white';
+    btctrend = pp;
+  } else if (trade.s === 'ETHUSDT' && simbol12) {
+    simbol12.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    simbol12.style.backgroundColor =
+      pp > ethtrend ? 'rgb(8, 200, 8)' : pp < ethtrend ? 'rgba(251, 56, 56, 0.76)' : 'white';
+    ethtrend = pp;
+  }
+});
 
-const laptop = [a, b, c, d]
-const picturemix = [a0, a1, a2, a3, a4, a5, a6, a7]//, a8, a9, a10, a11, a12]
+// 2. Hero Image Slideshow
+const myimage = document.querySelector('#myimage');
+const picturemix = [
+  './pictures/blog.jpeg',
+  './pictures/cafe.jpeg',
+  './pictures/food.jpeg',
+  './pictures/hotel.jpeg',
+  './pictures/interiordesign.jpeg',
+  './pictures/nature.jpeg',
+  './pictures/catering.jpeg',
+];
+
 let run = 0;
-function changeimg(){
-    if( run == 8){ run = 0}
-    myimage.src = picturemix[run]
-    run += 1
+function changeimg() {
+  if (!myimage) return;
+  myimage.src = picturemix[run % picturemix.length];
+  run += 1;
 }
-setInterval(changeimg, 4000)
+setInterval(changeimg, 4000);
 
-let simbol1 = document.querySelector('div.simbol1')
-let img1 = document.querySelector('#img1')
-
-let simbol2 = document.querySelector('div.simbol2')
-let img2 = document.querySelector('#img2')
-
-let simbol3 = document.querySelector('div.simbol3')
-let img3 = document.querySelector('#img3')
-
-let simbol4 = document.querySelector('div.simbol4')
-let img4 = document.querySelector('#img4')
-
-let simbol5 = document.querySelector('div.simbol5')
-let img5 = document.querySelector('#img5')
-
-let simbol6 = document.querySelector('div.simbol6')
-let img6 = document.querySelector('#img6')
-
-let simbol7 = document.querySelector('div.simbol7')
-let img7 = document.querySelector('#img7')
-
-let simbol8 = document.querySelector('div.simbol8')
-let img8 = document.querySelector('#img8')
-
-let simbol9 = document.querySelector('div.simbol9')
-let img9 = document.querySelector('#img9')
-
-let simbol10 = document.querySelector('div.simbol10')
-let img10 = document.querySelector('#img10')
-
-let simbol13 = document.querySelector('div.simbol13')
-let img13 = document.querySelector('#img13')
-
-
-let igr = './icons/trianglered.png'
-let igg = './icons/trianglegreen.png';
-let marketstatus = document.querySelector('div.marketstatus');
-let timedisplay = document.querySelector('div.time');
-
-let nyhour = 1;
-function localTime(){
-        const dd = new Date()
-        const hour = dd.getHours()
-       // let nyhour 
-        if( hour == 0){nyhour = 19}
-        else if( hour == 1){ nyhour = 20}
-        else if ( hour ==2){ nyhour = 21}
-        else if( hour == 3){ nyhour = 22}
-        else if (hour == 4){ nyhour = 23}
-        else{ nyhour =  hour - 5}
-        const min = '0' + dd.getMinutes()
-        timedisplay.textContent = 'NewYork time: ' + nyhour+ ': ' + min.slice(-2) + " o'clock";
+// 3. Accurate New York Clock (handles EDT/EST automatically)
+const timedisplay = document.querySelector('div.time');
+function localTime() {
+  if (!timedisplay) return;
+  const nyTime = new Date().toLocaleTimeString('en-US', {
+    timeZone: 'America/New_York',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  timedisplay.textContent = `Ora New York: ${nyTime}`;
 }
+localTime();
 setInterval(localTime, 1000);
 
-const symbols = [simbol1, simbol2, simbol3, simbol4, simbol5, simbol6, simbol7, simbol8, simbol9, 
-    simbol10, simbol13];
-const imgs = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img13];
+// 4. Stock Ticker via Netlify Function
 const shares = ['AMZN', 'AAPL', 'GOOG', 'META', 'TSLA', 'NVDA', 'MSFT', 'AVGO', 'AMD', 'IBM', 'MU'];
-async function finnhubPrice(x, n){
-    try{
-        const response = await fetch(`https://finnhub.io/api/v1/quote?symbol=${x}&exchange=US&token=d2c3hr9r01qvh3vdtos0d2c3hr9r01qvh3vdtosg`, {mode:'cors'});
-        const openstatus = await fetch(`https://finnhub.io/api/v1/stock/market-status?exchange=US&token=d2c3hr9r01qvh3vdtos0d2c3hr9r01qvh3vdtosg`, {mode:'cors'});
-        const stock = await response.json();
-        const open = await openstatus.json()             
-        if(!response.ok || !openstatus){
-            throw 'no data'
-        }else{
-            let openclosed; 
-            if(open.isOpen == false){
-                 openclosed = 'Closed'
-            }else if(open.isOpen == true){
-                openclosed = 'Open'
-            }
-//            console.log(stock)
-            symbols[n].textContent = x + ': ' + stock.c + ' ' + ' ' + stock.dp.toFixed(2) + '%'
-            marketstatus.textContent = 'US Markets: ' + openclosed
-            if(stock.dp > 0){
-            imgs[n].src = igg
-            }else if (stock.dp < 0){
-                imgs[n].src = igr
-            }
-        }
-    }catch(error){
-        console.log(error)
-    };
-};
-function checkPrices(){
-        for (let i = 0; i < shares.length; i++){
-            finnhubPrice(shares[i], i)  
-        };
-};
-function updatePrices(){
-    let weekday = new Date()
-    let x = weekday.getDay()
-    if( x > 0 && x < 6){
-        if( nyhour > 8 || nyhour < 16){
-            for (let i = 0; i < shares.length; i++){
-                finnhubPrice(shares[i], i)  
-            };
-        }
-    }
-};
-checkPrices()
-setInterval(updatePrices, 100000)
+const symbolIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13];
+const tickerMap = {};
 
+shares.forEach((symbol, i) => {
+  tickerMap[symbol] = document.querySelectorAll(`div.simbol${symbolIds[i]}`);
+});
+
+const marketstatus = document.querySelector('div.marketstatus');
+
+async function checkPrices() {
+  try {
+    const res = await fetch('/.netlify/functions/market-data');
+    if (!res.ok) return;
+    const { status, quotes } = await res.json();
+
+    if (status && marketstatus) {
+      marketstatus.textContent = `Piețe SUA: ${status.isOpen ? 'Deschis' : 'Închis'}`;
+    }
+
+    quotes.forEach(({ symbol, data }) => {
+      if (!data || typeof data.dp !== 'number') return;
+      const labels = tickerMap[symbol];
+      if (!labels?.length) return;
+
+      const isUp = data.dp >= 0;
+      const text = `${symbol}: $${Number(data.c).toFixed(2)} ${isUp ? '▲' : '▼'}`;
+      const color = isUp ? '#15803d' : '#dc2626';
+
+      labels.forEach((label) => {
+        label.textContent = text;
+        label.style.color = color;
+      });
+    });
+  } catch (error) {
+    console.error('Market data error:', error);
+  }
+}
+
+checkPrices();
+setInterval(checkPrices, 100000);
+// 5. Curs Valutar Live (Frankfurter API — fără cheie API)
+async function loadExchangeRates() {
+  const fxList = document.getElementById('fxRates');
+  const fxDate = document.getElementById('fxDate');
+  if (!fxList) return;
+
+  try {
+    const [eurRes, usdRes, gbpRes] = await Promise.all([
+      fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=RON,GBP'),
+      fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=RON'),
+      fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=RON'),
+    ]);
+
+    if (!eurRes.ok || !usdRes.ok || !gbpRes.ok) return;
+    const [eurData, usdData, gbpData] = await Promise.all([
+      eurRes.json(),
+      usdRes.json(),
+      gbpRes.json(),
+    ]);
+
+    if (fxDate && eurData.date) {
+      fxDate.textContent = `Data: ${eurData.date}`;
+    }
+
+    fxList.innerHTML = `
+      <li><span>1 EUR → RON</span><strong>${eurData.rates.RON.toFixed(4)} lei</strong></li>
+      <li><span>1 USD → RON</span><strong>${usdData.rates.RON.toFixed(4)} lei</strong></li>
+      <li><span>1 GBP → RON</span><strong>${gbpData.rates.RON.toFixed(4)} lei</strong></li>
+      <li><span>1 EUR → GBP</span><strong>£${eurData.rates.GBP.toFixed(4)}</strong></li>
+    `;
+  } catch (err) {
+    console.error('Eroare curs valutar:', err);
+  }
+}
+
+// 6. Vremea Live (Open-Meteo API — București, Chișinău, Londra)
+async function loadWeather() {
+  const weatherList = document.getElementById('weatherList');
+  if (!weatherList) return;
+
+  const cities = [
+    { name: 'București', lat: 44.4268, lon: 26.1025 },
+    { name: 'Chișinău', lat: 47.0105, lon: 28.8638 },
+    { name: 'Londra', lat: 51.5072, lon: -0.1276 },
+  ];
+
+  try {
+    const results = await Promise.all(
+      cities.map(async (city) => {
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,wind_speed_10m`
+        );
+        if (!res.ok) return { name: city.name, temp: '--', wind: '--' };
+        const json = await res.json();
+        return {
+          name: city.name,
+          temp: Math.round(json.current.temperature_2m),
+          wind: Math.round(json.current.wind_speed_10m),
+        };
+      })
+    );
+
+    weatherList.innerHTML = results
+      .map(
+        (c) =>
+          `<li><span>${c.name}</span><strong>${c.temp}°C • vânt ${c.wind} km/h</strong></li>`
+      )
+      .join('');
+  } catch (err) {
+    console.error('Eroare meteo:', err);
+  }
+}
+
+loadExchangeRates();
+loadWeather();

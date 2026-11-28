@@ -44,28 +44,20 @@ body{
     letter-spacing: 1px;
     background-color: rgba(234, 233, 237, 0.468);
 }
-.back{
-    background-size:contain;
-    margin-top: 0px;
-    position: absolute;
-    top: 20px;
-    width: 100%;
-
+/* 1. Align hero backdrop with .back (replaces lines 43-59) */
+.back {
+  background-size: contain;
+  position: relative;
+  margin-top: -320px;
+  width: 100%;
 }
-.background1{
-    height: 360px;
-    left: 0;
-    background-position:center;
-    background-size:cover;
-    background-color:rgba(46, 118, 75, 0.015);
-
-    background-color:rgbd(21, 94, 66);
-    background-color: rgb(35, 17, 48);
-    background-color: rgbd(62, 44, 75);
-
-    background-image: linear-gradientt(30deg, rgb(46, 118, 75) 60%,rgba(255, 255, 255));
-
-    margin-bottom: 30px;
+.background1 {
+  height: 320px;
+  left: 0;
+  background-position: center;
+  background-size: cover;
+  background-color: rgb(35, 17, 48);
+  margin-bottom: 0;
 }
 h1{
     font-size: 2.1rem;
@@ -95,15 +87,18 @@ h3{
     font-weight: 600;
     height: fit-content;
 }
-.h2{
-    font-size: 1.5rem;
-    color: rgb(252, 255, 253);
-    margin-top: 1px;
-    margin-bottom: 1px;
-    height:fit-content;
-    text-shadow: 1px 1px 1px rgb(75, 21, 133);
+.h2,
+.logo-title span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  height: fit-content;
+  background: linear-gradient(135deg, #38bdf8 0%, #a5b4fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
 }
-
 .toppage{
     background-color: rgba(36, 26, 43, 0.829);
     position: fixed;
@@ -155,9 +150,16 @@ nav >div:hover{
     font-size: 1.3rem;
     transition: all 500ms;
 }
+nav > div.active-nav {
+  background-color: rgb(111, 119, 119);
+}
+nav > div > a.active {
+  color: #fde047;
+}
+/*
 nav >div:active{
     background-color: blueviolet;
-}
+} */
 .logo-title{
     display: flex;
     align-items:baseline;
@@ -171,12 +173,7 @@ nav >div:active{
     box-shadow: 1px 1px 6px black;
     max-width: 300px;
 }
-.logo-title span{
-    color: #2563eb;
-    background:var(--accent-gradient) ;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
+
 .menu{
     text-align: end;
 }
@@ -195,25 +192,26 @@ nav >div:active{
     background-position: right;
     background-repeat: repeat;
 }
-.content{
-    display: flex;
-    flex-direction: column;
-    margin: auto;
-    margin-top: 40px;
-    min-height: 700px;
-    max-width: 100%c;
-    padding-top: 15px;
-    background-image: linear-gradientl(90deg, rgba(255, 255, 255, 0.997)20%, rgba(255, 255, 255, 0.256),rgb(255, 255, 255));
+.content {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  margin-top: 75px;
+  min-height: 700px;
+  padding-top: 10px;
 }
-.ag{
-    margin: auto;
-    font-size: 1.6rem;
-    text-shadow: 1px 1px 2px rgb(239, 233, 233);
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 0px;
-    font-family: font-2;
+
+.ag {
+  margin: auto;
+  font-size: 1.6rem;
+  text-shadow: 1px 1px 2px rgb(239, 233, 233);
+  text-align: center;
+  margin-top: 15px; /* redus de la 60px */
+  margin-bottom: 0px;
+  font-family: font-2;
 }
+
+
 .agtext{
     text-align: center;
     margin: 1px;
@@ -247,50 +245,71 @@ nav >div:active{
     margin-bottom: 4px;
     color: rgb(135, 143, 173);
 }
-.scroll{
-    overflow: hidden;
-    margin-top: 0px;
-    margin-bottom: 10px;
-    background-color: white;
+/* 2. Keep stock marquee smoothly inside Card 1 (replaces lines 237-272) */
+.scroll {
+  overflow: hidden;
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0 6px;
+  margin: 0;
 }
-.scrolltext{
-    font-size: 1.1rem;
-    margin: 2px;
-    width: fit-content;
-    text-wrap: nowrap;
-    animation-name: runing;
-    animation-duration: 40s;
-    animation-iteration-count:infinite;
-    animation-timing-function:linear;
-    animation-direction: reverse;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-}
-.scrollstock{
-    animation-duration: 50s;
-}
-
-.stock{
-    display:inline-flex;
-    align-items: center;
-    margin: 0px;
-    margin-right: 12px;
-    font-size: 0.9rem;
-}
-.sp{
-    margin-right: 2px;
-    word-spacing: 5px;
-}
-@keyframes runing{
-    from{translate: -100%}
-    to{
-       translate:100vw;
-    }
+.scrolltext {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  line-height: 1;
+  margin: 0;
+  animation: runing 25s linear infinite;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-.frontimg{
-    display: flex;
-    align-items: center;
+.scroll-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
 }
+
+.scroll:hover .scrolltext {
+  animation-play-state: paused;
+}
+.stock {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: #1e293b;
+}
+
+.sp {
+  margin: 0;
+  word-spacing: normal;
+  font-weight: 600;
+}
+
+@keyframes runing {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.frontimg {
+  display: flex;
+  align-items: center;
+  margin-top: 75px; /* coboară imaginea și textul sub fundalul mov */
+}
+
 #myimage{
         max-width: 450px;
         height: auto;
@@ -609,161 +628,228 @@ footer a{
     height: 20px;
     margin-bottom: 4px;
 }
-@media(max-width: 820px){
-    .firstpage{
-        background-image: urll('./pictures/mobile1.jpg');
-        background-size: cover;
-        max-width: 800px;
-        margin-top: 50px
-    }
-    .content{
-        max-width: 100%
-    };
-    .back{
-        background-size:fill;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-image: url('./pictures/mobile1.jpg');
-    }
-    #item1{
-        flex-wrap: wrap;
-    }
-}
-@media(max-width: 550px){
-    .firstpage{
-        background-image: urll('./pictures/mobile.jpg');
-        background-size: cover;
-        background-position:left;
-        width: 100vw;
-        margin-top: 40px;
-    }
-    .frontimg > img{
-        width: 100vw;
-    }
-    .frontimg{
-        width: 100vw;
-        display: block;
-    }
-    .background1{
-        height: 400px;
-    }
-    .back{
-        background-size: cover;
-        background-position: center;
-    }
-    .content{
-        margin-top: 40px;
-    }
-    .items{
-        grid-template-columns: 1fr;
-    }
-    .item{
-        max-width: 360px;
-    }
-    #item1{
-        grid-column-start: 1;
-        grid-column-end: 2;
 
-    }
-    .dropbutton{
-        display: block;
-    }
-    nav{
-        width: 200px;
-        height: 100vh;
-        position:fixed;
-        justify-content: left;
-        flex-direction: column;
-        align-items: start;
-        right: 0;
-        top: 50px;
-        padding-top: 100px;
-        margin-right: 0px;
-        background-color:rgba(26, 9, 40, 0.75);
-        transform: translateX(200px);
-    }
-    nav >div{
-        
-        margin: 10px;
-        padding: 10px;
-    }
-    .firstpage_webpages img{
-        max-width: 360px;
-    }
-    .intro, .intro1{
-        max-width: 340px;
-        margin: auto;
-        margin-top: 40px;
-    }
+/* --- Secțiune Demo API --- */
+/* --- Secțiune Demo API (Layout Compact) --- */
+.api-demo-section {
+  margin: 35px 10px 10px;
+  padding: 20px 18px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
-.cube{
-    float: left;
-    transform: translateY(2px);
-    color: rgb(251, 56, 56);
-    text-shadow: 1px 1px 0px black;
-    font-size: 1.1rem;
-    display: flex;
+
+.api-demo-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.api-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4f46e5;
+  background: #eef2ff;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.api-demo-header h2 {
+  margin: 2px 0 0;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+/* Rândul 1: Vremea + Curs Valutar side-by-side */
+.api-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.api-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.api-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.api-card-top h3,
+.api-markets-title h3 {
+  font-size: 1rem;
+  color: #0f172a;
+  margin: 0;
+}
+
+.api-subtext,
+.marketstatus {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.api-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.api-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 0.88rem;
+  color: #1e293b;
+}
+
+.api-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Rândul 2: Bandă compactă Crypto & Burse SUA */
+.api-markets-bar {
+  padding: 11px 15px;
+  gap: 8px;
+}
+
+.api-markets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-markets-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.crypto-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crypto-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+/* Pe ecrane mici (telefon) cele 2 carduri de sus trec unul sub altul */
+@media (max-width: 650px) {
+  .api-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 4. Fix syntax errors in responsive blocks (replaces @media blocks at bottom) */
+@media (max-width: 820px) {
+  .firstpage {
+    background-size: cover;
+    max-width: 800px;
+    margin-top: 50px;
+  }
+  .content {
+    max-width: 100%;
+  }
+  #item1 {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 550px) {
+  .firstpage {
+    background-size: cover;
+    background-position: left;
+    width: 100%;
+    margin-top: 40px;
+  }
+  .frontimg > img {
+    width: 100%;
+  }
+  .frontimg {
+    width: 100%;
+    display: block;
+  }
+  .background1 {
+    height: 320px;
+  }
+  .content {
+    margin-top: 65px;
+  }
+  .items {
+    grid-template-columns: 1fr;
+  }
+  .item {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  #item1 {
+    grid-column-start: 1;
+    grid-column-end: 2;
+  }
+  .dropbutton {
+    display: block;
+  }
+  nav {
+    width: 200px;
+    height: 100vh;
+    position: fixed;
     justify-content: left;
-    align-items: center;
-    padding: 1px;
-    border-radius: 20% 20%;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    margin-right: 50px;
-    width: fit-content;
+    flex-direction: column;
+    align-items: start;
+    right: 0;
+    top: 50px;
+    padding-top: 100px;
+    margin-right: 0px;
+    background-color: rgba(26, 9, 40, 0.88);
+    transform: translateX(200px);
+  }
+  nav > div {
+    margin: 10px;
+    padding: 10px;
+  }
+  .firstpage_webpages img {
+    max-width: 360px;
+  }
+  .intro,
+  .intro1 {
+    max-width: 340px;
+    margin: auto;
+    margin-top: 40px;
+  }
 }
-.cube1{
-    display: flex;
-    position: absolute;
-    font-size: 1.3rem;
-    width: 100px;
-    height: 100px;
-    border: 1px solid rgb(10, 16, 55);
-    box-shadow: 1px 1px 1px black;
-    translate:10px;
-    animation-name: exemple1;
-    margin-top: 1px;
-    animation-duration: 10s;
-    animation-iteration-count:infinite;
-    animation-timing-function: linear;
-    text-align: center;
-    justify-content: center;
-    align-items:center;
-    border-radius: 50%;
-    z-index: 1;
-    scale: 1;
-    background-color: rgb(251, 251, 251);
-
-}
-.cube2{
-    display: flex;
-    position: relative;
-    width: 100px;
-    height: 100px;
-    border: 1px solid rgb(225, 23, 23);
-    border-radius: 50%;
-    box-shadow: 1px 1px 1px black;
-    animation-name: exemple2;
-    translate: 40px;
-    margin-top: 1px;
-    animation-duration: 10s;
-    animation-iteration-count:infinite;
-    animation-timing-function: linear;
-    text-align: center;
-    justify-content: center;
-    align-items:center;
-    background-color:darkcyan;
-    scale: 1;
-}
-.cube2 >p{
-    transform: rotateY(180deg);
-}
-@keyframes exemple1{
-    50%{z-index: 0;}
-   100%{transform: perspective(400px) translateZ(0px) rotateY(360deg);}
-}
-
-@keyframes exemple2{
-    100%{z-index: 0;}
-    100%{transform: perspective(400px) translateZ(0px) rotateY(360deg);}
-   }
