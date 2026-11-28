@@ -1,7 +1,27 @@
-const simbol11 = document.querySelector('div.simbol11');
-const simbol12 = document.querySelector('div.simbol12');
+const simbol11 = document.querySelector('.simbol11');
+const simbol12 = document.querySelector('.simbol12');
 
-// 1. Keyless Binance Crypto Stream (BTC & ETH)
+// 1. Binance Crypto (Preț inițial REST + Stream Live WebSocket)
+async function loadInitialCrypto() {
+  try {
+    const [btcRes, ethRes] = await Promise.all([
+      fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'),
+      fetch('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT'),
+    ]);
+    if (btcRes.ok && simbol11) {
+      const btc = await btcRes.json();
+      simbol11.textContent = ' $' + parseFloat(btc.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (ethRes.ok && simbol12) {
+      const eth = await ethRes.json();
+      simbol12.textContent = ' $' + parseFloat(eth.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+  } catch (err) {
+    console.error('Binance REST error:', err);
+  }
+}
+loadInitialCrypto();
+
 const socket = new WebSocket(
   'wss://data-stream.binance.vision/stream?streams=btcusdt@trade/ethusdt@trade'
 );
@@ -17,13 +37,11 @@ socket.addEventListener('message', (event) => {
   const pp = parseFloat(trade.p);
   if (trade.s === 'BTCUSDT' && simbol11) {
     simbol11.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    simbol11.style.backgroundColor =
-      pp > btctrend ? 'rgb(8, 200, 8)' : pp < btctrend ? 'rgba(251, 56, 56, 0.76)' : 'white';
+    simbol11.style.color = pp > btctrend ? '#15803d' : pp < btctrend ? '#dc2626' : '#0f172a';
     btctrend = pp;
   } else if (trade.s === 'ETHUSDT' && simbol12) {
     simbol12.textContent = ' $' + pp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    simbol12.style.backgroundColor =
-      pp > ethtrend ? 'rgb(8, 200, 8)' : pp < ethtrend ? 'rgba(251, 56, 56, 0.76)' : 'white';
+    simbol12.style.color = pp > ethtrend ? '#15803d' : pp < ethtrend ? '#dc2626' : '#0f172a';
     ethtrend = pp;
   }
 });
@@ -49,7 +67,7 @@ function changeimg() {
 setInterval(changeimg, 4000);
 
 // 3. Accurate New York Clock (handles EDT/EST automatically)
-const timedisplay = document.querySelector('div.time');
+const timedisplay = document.querySelector('.time');
 function localTime() {
   if (!timedisplay) return;
   const nyTime = new Date().toLocaleTimeString('en-US', {
@@ -69,16 +87,18 @@ const symbolIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13];
 const tickerMap = {};
 
 shares.forEach((symbol, i) => {
-  tickerMap[symbol] = document.querySelectorAll(`div.simbol${symbolIds[i]}`);
+  tickerMap[symbol] = document.querySelectorAll(`.simbol${symbolIds[i]}`);
 });
 
-const marketstatus = document.querySelector('div.marketstatus');
+const marketstatus = document.querySelector('.marketstatus');
 
 async function checkPrices() {
   try {
     const res = await fetch('/.netlify/functions/market-data');
     if (!res.ok) return;
-    const { status, quotes } = await res.json();
+    const payload = await res.json();
+    const status = payload.status || payload.marketStatus;
+    const quotes = payload.quotes || [];
 
     if (status && marketstatus) {
       marketstatus.textContent = `Piețe SUA: ${status.isOpen ? 'Deschis' : 'Închis'}`;
@@ -105,6 +125,7 @@ async function checkPrices() {
 
 checkPrices();
 setInterval(checkPrices, 100000);
+
 // 5. Curs Valutar Live (Frankfurter API — fără cheie API)
 async function loadExchangeRates() {
   const fxList = document.getElementById('fxRates');
