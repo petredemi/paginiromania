@@ -2,12 +2,22 @@
 <html lang="ro">
 <head>
     <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRHXR18CFP"></script>
+  <!-- Google tag (gtag.js) with ignore_me opt-out -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-FRHXR18CFP');
+    if (location.search.includes('ignore_me=1')) {
+      localStorage.setItem('ga_ignore', 'true');
+    }
+    if (!localStorage.getItem('ga_ignore')) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FRHXR18CFP';
+      document.head.appendChild(s);
+    
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FRHXR18CFP');
+    }
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
